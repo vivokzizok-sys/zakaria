@@ -1,4 +1,5 @@
 import {createIcons,ArrowUpLeft,Menu,Moon,Sun,MessageCircle,ChevronDown,Mouse,Clapperboard,PanelsTopLeft,ShoppingBag,BrainCircuit,Workflow} from 'lucide'
+import {orbit} from './orbit.js'
 import {configured,projectCard,safe} from './shared.js'
 const $=s=>document.querySelector(s)
 if(location.pathname.replace(/\/$/,'')==='/admin'){
@@ -26,8 +27,8 @@ function theme(dark){
  $('#theme').innerHTML=dark?'<i data-lucide="sun"></i>':'<i data-lucide="moon"></i>'
  createIcons({icons:{ArrowUpLeft,Menu,Moon,Sun,MessageCircle,ChevronDown,Mouse,Clapperboard,PanelsTopLeft,ShoppingBag,BrainCircuit,Workflow}})
 }
-theme(localStorage.theme==='night')
-$('#theme').onclick=()=>{const night=!document.documentElement.classList.contains('night');localStorage.theme=night?'night':'day';if(document.startViewTransition && motion)document.startViewTransition(()=>theme(night));else theme(night)}
+theme(localStorage.orbitTheme!=='day')
+$('#theme').onclick=()=>{const night=!document.documentElement.classList.contains('night');localStorage.orbitTheme=night?'night':'day';if(document.startViewTransition && motion)document.startViewTransition(()=>theme(night));else theme(night)}
 function menu(open){$('nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)}
 $('#menu').onclick=()=>menu(!$('nav').classList.contains('open'))
 $('nav').onclick=()=>menu(false)
@@ -39,9 +40,10 @@ const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
 function scrollPage(){
  const current=links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.4).at(-1)
  links.forEach(a=>a.classList.toggle('active',a===current))
- if(motion && scrollY<innerHeight*1.2) $('.art img').style.transform='translateY('+scrollY*.12+'px) rotate('+scrollY*.024+'deg)'
+ document.body.classList.toggle('scrolled',scrollY>45)
 }
 addEventListener('scroll',scrollPage,{passive:true});scrollPage()
+orbit(services,motion)
 if(motion && (navigator.deviceMemory||8)>=4){
  const lazy=new IntersectionObserver(([e])=>{if(e.isIntersecting){lazy.disconnect();import('./scene.js').then(m=>m.start($('#stage'))).catch(()=>{})}},{rootMargin:'300px'})
  lazy.observe($('#stage'))

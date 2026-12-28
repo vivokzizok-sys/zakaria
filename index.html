@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head>
+<html class="night" lang="ar" dir="rtl"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>زكريا ستوديو | ZAKARIA Studio</title>
 <meta name="description" content="أنا زكريا. أطوّر مواقع ومتاجر إلكترونية، وأصنع فيديوهات وأنظمة ذكاء اصطناعي لأتمتة أعمالك.">
@@ -9,26 +9,30 @@
 <meta property="og:image" content="__SITE__/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="__SITE__/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/z.svg"><link rel="stylesheet" href="/style.css">
-<script type="module" src="/main.js"></script></head>
+<script type="module" src="/main.js"></script><link rel="stylesheet" href="/orbit.css"></head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="/" dir="ltr"><img src="/z.svg" alt="">ZAKARIA<span>.</span></a>
+<a class="brand" href="/" dir="ltr"><img src="/z.svg" alt="">ZAKARIA<span>STUDIO</span></a>
 <nav><a href="#home" class="active">الرئيسية</a><a href="#services">خدماتي</a><a href="#work">أعمالي</a><a href="#about">من أنا</a></nav>
 <div class="actions"><a class="btn dark" href="#contact">تواصل معي <i data-lucide="arrow-up-left"></i></a><button id="theme" aria-label="تغيير المظهر"><i data-lucide="moon"></i></button><button id="menu" aria-expanded="false" aria-label="القائمة"><i data-lucide="menu"></i></button></div>
 </div></header>
 <main>
 <section id="home">
-<div class="wrap hero">
-<div class="intro">
+<img src="/orbit.webp" class="cosmos" alt="" fetchpriority="high">
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="wrap hero"><div class="intro">
+<div class="greeting">مرحباً، أنا زكريا</div>
+<h1><img src="/name.svg" alt="ZAKARIA"></h1>
+<p>أطوّر المواقع والمتاجر، وأصنع الفيديوهات،<br>وأبني أنظمة ذكية لأتمتة أعمالك.</p>
+<div class="buttons"><a href="#work" class="btn blue">استكشف أعمالي <i data-lucide="arrow-up-left"></i></a><button class="reel"><span>▶</span>شاهد العرض</button></div>
+</div></div>
+<div class="controls wrap">
+<button id="sound" aria-pressed="false" aria-label="صوت الفضاء"><span><i></i><i></i><i></i><i></i><i></i></span><b>SOUND OFF</b></button>
+<a class="scroll" href="#services"><i data-lucide="mouse"></i> مرّر للاستكشاف </a>
 <span class="status"><b></b> متاح لمشاريع جديدة</span>
-<h1>مرحباً، أنا <em>زكريا</em><br>أصنع تجارب<br><em>رقمية استثنائية.</em></h1>
-<p>أحوّل أفكارك إلى مواقع ومتاجر إلكترونية، وفيديوهات تخطف الانتباه، وأنظمة ذكية تختصر وقتك.</p>
-<div class="buttons"><a href="#work" class="btn blue">استكشف أعمالي <i data-lucide="arrow-up-left"></i></a><a class="btn outline" href="#contact">ابدأ مشروعك <i data-lucide="message-circle"></i></a></div>
 </div>
-<div class="art"><img src="/hero.webp" width="1254" height="1254" alt="حرف Z من الزجاج الأزرق" fetchpriority="high"></div>
-</div>
-<a class="scroll" href="#services"><i data-lucide="mouse"></i> مرّر للاستكشاف <i data-lucide="chevron-down"></i></a>
 </section>
+<dialog id="film" aria-label="عرض خدمات زكريا"><button aria-label="إغلاق">×</button><div class="frame"></div><div class="meter"></div><div class="player"><button aria-label="السابق">→</button><button>إيقاف مؤقت</button><button aria-label="التالي">←</button></div></dialog>
 <div class="ribbon"><div class="wrap" id="strip"></div></div>
 <section id="services" class="wrap section reveal">
 <small>٠١ / خبراتي</small><h2>كيف أقدر أساعدك؟</h2>
