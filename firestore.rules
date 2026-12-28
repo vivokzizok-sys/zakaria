@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owner() {
+   return request.auth != null && request.auth.uid == 'REPLACE_WITH_OWNER_UID';
+  }
+  function link(s) {
+   return s is string && s.size() <= 2000 && s.matches('https://.+');
+  }
+  match /projects/{project} {
+   allow read: if true;
+   allow delete: if owner();
+   allow create, update: if owner()
+     && request.resource.data.keys().hasOnly(['title','description','url','image','updated'])
+     && request.resource.data.title is string && request.resource.data.title.size() > 0
+     && request.resource.data.title.size() <= 110
+     && request.resource.data.description is string && request.resource.data.description.size() <= 400
+     && link(request.resource.data.url)
+     && (request.resource.data.image == '' || link(request.resource.data.image))
+     && request.resource.data.updated == request.time;
+  }
+  match /site/profile {
+   allow get: if true;
+   allow create,update: if owner() && request.resource.data.keys().hasOnly(['contact']) && link(request.resource.data.contact);
+  }
+ }
+}

@@ -1,0 +1,1 @@
+Noto Sans Arabic and Manrope. White / navy surfaces, sky blue accents, cobalt focus and actions, green availability, red errors. 8px rhythm. Cinematic depth through one orbital composition. Web 3D uses a static hero and an interactive service sculpture. Reduced motion bypasses WebGL and reveals. Keyboard and touch use the same native disclosure controls.

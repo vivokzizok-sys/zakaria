@@ -1,0 +1,1 @@
+Arabic RTL portfolio for Zakaria. Prospective clients explore four services, inspect work and send a brief. Use only the supplied palette and original artwork. A split hero with a glass Z keeps the contact action visible unlike a fullscreen cinematic intro. Preserve the artwork on low-memory devices. Avoid fake projects, provide a copyable brief if contact is missing.
