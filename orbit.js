@@ -33,7 +33,7 @@ export function orbit(services,motion){
    }
    const on=sound.getAttribute('aria-pressed')!=='true'
    if(on)await ctx.resume();else await ctx.suspend()
-   sound.setAttribute('aria-pressed',on);sound.querySelector('b').textContent=on?'SOUND ON':'SOUND OFF'
+   sound.setAttribute('aria-pressed',on);sound.querySelector('b').textContent=on?'كتم الصوت':'تشغيل الصوت'
  }
  if(!motion)return
  const canvas=$('#dust'),c=canvas.getContext('2d')

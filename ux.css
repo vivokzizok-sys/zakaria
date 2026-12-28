@@ -1,0 +1,122 @@
+.skip{position:fixed;top:-100px;z-index:30;padding:12px 24px;background:#fff;color:#00152f}
+.skip:focus{top:10px}
+html{scroll-padding-top:88px}
+.bar{direction:rtl;height:82px}
+.brand{line-height:1;grid-template-rows:1fr 1fr;align-items:end}
+.brand span{align-self:start;margin-top:4px}
+.brand img{align-self:center;width:52px}
+.actions{flex-direction:row}
+.actions .dark{background:#ffffff0e;min-height:46px}
+.actions .dark:hover{background:#ffffff20}
+nav a{padding:10px 0;font-size:15px}
+nav a.active:after{bottom:0}
+#theme,#menu{width:44px;height:44px}
+.hero .intro{width:48%;padding:0}
+.hero h1{font-size:clamp(48px,5.55vw,100px);line-height:1.34;margin:17px 0 19px;font-weight:800}
+.hero h1 span{color:rgb(var(--rgb))}
+.hero .greeting{color:#e1ebfa;font-size:16px;font-weight:550;gap:11px}
+.hero .greeting:before,.hero .greeting:after{display:none}
+.greeting b{width:9px;height:9px;border-radius:50%;background:#54e7ac;box-shadow:0 0 0 5px #2fd6a022}
+.hero .intro p{font-size:clamp(17px,1.36vw,24px);max-width:43ch;line-height:1.95;text-wrap:pretty}
+.hero .buttons{gap:14px;margin-top:30px}
+.hero .buttons .btn{min-height:55px;padding-inline:25px;border-radius:40px;gap:15px;font-size:16px}
+.hero .buttons .outline{background:#07132777;border:1px solid #ffffff49}
+.hero .buttons .blue,.panel a,#case .blue,#brief .blue{background:rgb(var(--rgb));color:#041225;filter:none;box-shadow:none}
+.controls{height:88px}
+.controls .reel{font-size:14px;direction:rtl}
+.controls .reel span{width:36px;height:36px;font-size:12px}
+#sound{font-size:13px;letter-spacing:0}
+#sound b{font-weight:500}
+#services{height:auto;scroll-margin-top:0}
+#services .journey{width:62%;margin:0 6% 0 auto;min-height:100svh;height:auto;position:relative;justify-content:center;overflow:visible;padding:68px 0;gap:26px;mask-image:none}
+#services .journey:before{display:none}
+#services .decktop{width:100%;display:block}
+#services .decktop h2,#work h2,#about h2,#contact h2{font-size:clamp(30px,3.35vw,60px);font-weight:760;line-height:1.55;margin:6px 0 0}
+#work h2,#about h2,#contact h2{margin-bottom:24px}
+#strip{display:flex;gap:9px;flex-wrap:wrap}
+#strip button{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;min-height:46px;border:1px solid #aec9ec45;line-height:1.65;border-radius:32px;background:#0b162bcc;color:#e3edff;font-size:14px;font-weight:600}
+#strip svg{width:18px;height:18px}
+#strip [aria-pressed=true]{background:rgb(var(--rgb));color:#021326;border-color:transparent}
+#strip button:hover{border-color:rgb(var(--rgb))}
+#services #deck{display:block;width:100%;height:auto;--w:100%;--h:100%;min-height:0}
+#deck .service{position:relative;height:auto}
+#deck .panel{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;padding:clamp(24px,2.3vw,44px);align-items:center;height:auto;min-height:325px;background:linear-gradient(120deg,rgba(var(--rgb),.14),transparent 75%),#051023ed;transform:none!important;color:white}
+#deck .panel h3{font-size:clamp(23px,2.1vw,38px);margin:0;align-self:end}
+#deck .panel p{font-size:16px;color:#c6d3e6;text-wrap:pretty}
+#deck .panel a{font-size:15px;padding:10px 20px;min-height:46px;border-radius:26px;align-self:start;justify-self:start;margin:0}
+#deck .model{grid-row:1/4;grid-column:2;height:100%;align-self:stretch}
+#deck .model canvas{width:130%;max-width:none}
+#deck .selected .panel>*{animation:enter .45s both}
+#deck .counter{display:none}
+#deck .beam{inset:0}
+.textlink{display:inline-flex;width:fit-content;align-items:center;min-height:48px;margin-top:18px;color:rgb(var(--rgb));font-weight:700}
+#projects .card{padding:14px 14px 22px}
+#projects .card h3,#projects .card p{padding-inline:6px}
+#projects .card p{margin-top:4px}
+#brief output:empty{display:none}
+#brief output{font-size:14px;color:var(--body)}
+#brief select,#brief textarea{background:#071225;color:white}
+#brief textarea::placeholder{color:#90a6c0}
+#case{width:min(92%,535px);border-radius:23px;padding:24px;background:#061425;color:white;border:1px solid #ffffff29}
+#case::backdrop{background:#01060bba;backdrop-filter:blur(14px)}
+#case>button,#estimate>button{min-width:44px;min-height:44px;font-size:28px}
+#case>button{position:absolute;top:14px;right:14px;border-radius:50%;background:#040f22}
+#case img{width:100%;border-radius:13px}
+#case h2{font-size:25px;margin:12px 0}
+#case p{font-size:16px;color:#cfdae9;margin-bottom:18px}
+#about bdi{white-space:normal}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1050px){
+.hero .buttons .btn{font-size:14px;padding-inline:17px;gap:9px}
+#services .journey{width:66%;margin-right:4%}
+}
+@media(max-width:849px){
+.bar{height:69px}.brand img{width:40px}.actions{gap:4px}.actions .dark{font-size:13px;min-height:42px}
+.hero .intro{width:100%;max-width:500px}
+.hero .greeting{font-size:14px}
+.hero h1{font-size:clamp(38px,9vw,57px);line-height:1.32;margin:10px 0 12px}
+.hero .intro p{font-size:15px;max-width:40ch;line-height:1.85;text-wrap:balance}
+.hero .buttons{margin-top:19px;gap:10px}
+.hero .buttons .btn{min-height:49px;padding-inline:15px}
+#home .hero{min-height:max(785px,100svh);padding-bottom:83px}
+.controls{height:66px}
+.controls .reel,#sound{font-size:12px}
+.controls .reel span{width:30px;height:30px}
+#services .journey{width:89%;margin:auto;gap:16px;padding:54px 0}
+.flying #services .journey{padding:19svh 0 50px}
+#strip{gap:7px}
+#strip button{font-size:13px;padding:8px 12px;gap:5px;min-height:44px}
+#deck .panel{display:flex;flex-direction:column;align-items:start;padding:20px;gap:12px;min-height:0}
+#deck .panel h3{align-self:start;font-size:22px}
+#deck .model{order:-1;flex:none;height:145px}
+#deck .model canvas{width:100%}
+#deck .panel p{font-size:15px}
+.flying #about h2,.flying #about p,.flying #contact h2{padding:0;background:none}
+.flying #contact h2{width:100%}
+#contact .wrap{display:block}
+#contact form{padding:16px}
+}
+@media(max-width:375px){
+.brand{font-size:12px}.brand span{font-size:7px}.brand img{width:33px}
+.actions .dark{padding-inline:10px}.actions #theme{border:none}
+.hero .buttons .btn{font-size:13px;padding-inline:13px}
+#strip button{font-size:12px}
+}
+@media(max-height:580px) and (min-width:801px){.bar{height:60px}}
+#worlds{left:6%;right:auto}
+#brief{animation:none}
+@media(max-width:849px){
+.flying #contact{display:block;padding-top:23svh;padding-bottom:48px}
+.flying #contact .wrap{width:90%}
+.flying #contact h2{background:none;padding:0;margin-bottom:16px}
+.flying #contact #brief{gap:12px;padding:16px}
+#brief textarea{min-height:92px}
+#services .journey .model{height:110px}
+#services .journey .panel{gap:8px}
+#services .journey .panel a{margin-top:6px}
+#services .journey .decktop h2{font-size:26px}
+#strip{display:grid;grid-template-columns:1fr 1fr}
+#strip button{justify-content:center}
+#strip button:last-child:nth-child(odd){grid-column:span 2}
+}
+

@@ -1,4 +1,4 @@
-import {createIcons,ArrowUpLeft,Menu,Moon,Sun,MessageCircle,ChevronDown,Mouse,Clapperboard,PanelsTopLeft,ShoppingBag,BrainCircuit,Workflow} from 'lucide'
+import {createIcons,ArrowUpLeft,ArrowDown,Menu,MessageCircle,ChevronDown,Mouse,Clapperboard,PanelsTopLeft,ShoppingBag,BrainCircuit,Workflow} from 'lucide'
 import {experience} from './experience.js'
 import {orbit} from './orbit.js'
 import {configured,projectCard,safe} from './shared.js'
@@ -18,15 +18,16 @@ const services=[
 ]
 services.forEach(([icon,title,desc],i)=>{
  const head='<i data-lucide="'+icon+'"></i>'+title
- $('#strip').insertAdjacentHTML('beforeend',(i?'<i>✦</i>':'')+'<a href="#services">'+head+'</a>')
+ $('#strip').insertAdjacentHTML('beforeend','<button type="button">'+head+'</button>')
 
  $('select').add(new Option(title,title))
 
 })
-createIcons({icons:{ArrowUpLeft,Menu,Moon,Sun,MessageCircle,ChevronDown,Mouse,Clapperboard,PanelsTopLeft,ShoppingBag,BrainCircuit,Workflow}})
+createIcons({icons:{ArrowUpLeft,ArrowDown,Menu,MessageCircle,ChevronDown,Mouse,Clapperboard,PanelsTopLeft,ShoppingBag,BrainCircuit,Workflow}})
 function menu(open){$('nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)}
 $('#menu').onclick=()=>menu(!$('nav').classList.contains('open'))
 $('nav').onclick=()=>menu(false)
+document.addEventListener('click',e=>{if(!e.target.closest('nav,#menu'))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}}))
 document.querySelectorAll('.reveal').forEach(s=>observer.observe(s))
@@ -34,7 +35,7 @@ const links=[...document.querySelectorAll('nav a')]
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
 function scrollPage(){
  const current=links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.4).at(-1)
- links.forEach(a=>a.classList.toggle('active',a===current))
+ links.forEach(a=>{const active=a===current&&$('#contact').getBoundingClientRect().top>innerHeight*.4;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
  document.body.classList.toggle('scrolled',scrollY>45)
 }
 addEventListener('scroll',scrollPage,{passive:true});scrollPage()
@@ -43,15 +44,20 @@ experience(services,motion)
 if(motion)import('./voyage.js').then(({launch})=>launch()).catch(console.warn)
 let contact=safe(import.meta.env.VITE_CONTACT_URL)
 const form=$('#brief')
-function setup(){form.querySelector('button').textContent=contact?'تابع إلى وسيلة التواصل ↖':'نسخ طلب المشروع';$('output').textContent=contact?'':'يمكنك نسخ الطلب ومشاركته مع زكريا في المحادثة التي وصلك فيها الموقع.'}
+const examples=['أريد موقعًا لعرض خدماتي وحجز المواعيد','أريد متجر ملابس مع تأكيد الطلبات عبر واتساب','أريد فيديو مدته 30 ثانية لإطلاق منتج','أريد مساعدًا يجيب عن أسئلة العملاء من كتالوج المنتجات','أريد إرسال رسالة تأكيد بعد كل طلب']
+function updateExample(){form.details.placeholder='مثلاً، '+examples[form.service.selectedIndex]+'…'}
+form.service.onchange=updateExample
+updateExample()
+function setup(){form.querySelector('button').textContent=contact?'متابعة للتواصل ↖':'نسخ طلب المشروع';$('output').textContent=contact?'':'يمكنك نسخ الطلب ومشاركته مع زكريا في المحادثة التي وصلك فيها الموقع.'}
 setup()
 form.onsubmit=async e=>{
  e.preventDefault()
+ if(!form.details.value.trim()){form.details.focus();form.querySelector('output').textContent='اكتب نبذة قصيرة عن مشروعك.';return}
  const text='مرحباً زكريا، أحتاج خدمة '+form.service.value+'\n'+form.details.value
  if(contact){
  const target=new URL(contact)
  if(target.hostname==='wa.me')target.searchParams.set('text',text)
- else navigator.clipboard.writeText(text).catch(()=>{})
+ else try{await navigator.clipboard.writeText(text)}catch{form.querySelector('output').textContent='انسخ الطلب يدويًا قبل المتابعة. '+text;const link=document.createElement('a');link.href=target.href;link.textContent=' فتح صفحة التواصل ↖';form.querySelector('output').append(link);return}
  location.href=target.href
  }else{try{await navigator.clipboard.writeText(text);$('output').textContent='نُسخ الطلب. أرسله إلى زكريا في محادثتكما.'}catch{$('output').textContent=text}}
 }
@@ -76,8 +82,16 @@ function fallback(){
  modal.oninput=update;update()
  demo.onclick=()=>modal.showModal()
  modal.querySelector('button').onclick=()=>modal.close()
- modal.querySelector('a').onclick=()=>{modal.close();$('select').selectedIndex=4}
- box.replaceChildren(projectCard({title:'ZAKARIA Studio',description:'الموقع الذي تتصفّحه الآن · تصميم وتطوير وتجربة ثلاثية الأبعاد',url:location.origin+'/#home',image:'/share.jpg'},true),demo)
+ modal.querySelector('a').onclick=()=>{modal.close();$('select').selectedIndex=4;updateExample()}
+ const studio=projectCard({title:'ZAKARIA Studio',description:'موقع تفاعلي · اكتشف كيف بُنيت رحلة الفضاء',url:'#case',image:'/share.jpg'},true)
+ const study=document.createElement('dialog')
+ study.id='case'
+ study.innerHTML='<button aria-label="إغلاق">×</button><img src="/share.jpg" alt=""><h2>كيف صمّمت الرحلة؟</h2><p>بدأت بلقطة مقرّبة للخوذة. بعدها يتراجع المشهد ليظهر رائد فضاء ثلاثي الأبعاد. بنيتُ مفاصله في Three.js وربطت حركته بتمرير الصفحة باستخدام GSAP. يستطيع الزائر أيضًا الانتقال مباشرة إلى الخدمة من القائمة.</p><a class="btn blue" href="#contact">أريد موقعًا لمشروعي ↖</a>'
+ document.body.append(study)
+ studio.onclick=e=>{e.preventDefault();study.showModal()}
+ study.querySelector('button').onclick=()=>study.close()
+ study.querySelector('a').onclick=()=>{study.close();$('select').selectedIndex=0;updateExample()}
+ box.replaceChildren(studio,demo)
 }
 fallback()
 if(configured)import('./db.js').then(async db=>{

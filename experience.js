@@ -24,49 +24,27 @@ export function experience(services,motion){
  document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!theme.contains(e.target))open(false)})
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);theme.focus()}})
  setMode(localStorage.world)
- const section=$('#services'),deck=$('#deck'),steps=$('#steps'),nav=document.querySelectorAll('.deckbar>button')
- let current=-1,renderModel,frame,previous=0
- const last=services.length-1
+ const deck=$('#deck'),tabs=[...document.querySelectorAll('#strip button')]
+ let current=-1,renderModel,frame
  function go(i){
- i=clamp(i,0,last)
- if(!motion){paint(i);section.scrollIntoView();return}
- window.scrollTo({top:section.offsetTop+(section.offsetHeight-$('.journey').offsetHeight)*i/last,behavior:'smooth'})
+ current=(i+services.length)%services.length
+ tabs.forEach((tab,j)=>{
+ const active=j===current
+ tab.setAttribute('aria-pressed',active)
+ cards[j].classList.toggle('selected',active)
+ cards[j].hidden=!active
+ })
+ if(renderModel)renderModel(current)
  }
  const cards=services.map(([,title,description],i)=>{
  const card=document.createElement('article')
  card.className='service'
  card.innerHTML='<div class="panel"><div class="counter">0'+(i+1)+' / 05</div><div class="model"><img alt="" src="/mark.svg"></div><h3>'+title+'</h3><p>'+description+'</p><a href="#contact">اطلب الخدمة ↖</a></div>'
- card.onclick=e=>{if(i!==current){e.preventDefault();go(i)}else if(e.target.closest('a'))$('select').selectedIndex=i}
+ card.onclick=e=>{if(e.target.closest('a')){$('select').selectedIndex=i;$('select').dispatchEvent(new Event('change'))}}
  deck.append(card)
- const dot=document.createElement('button')
- dot.setAttribute('aria-label',title);dot.onclick=()=>go(i);steps.append(dot)
- $('#strip').querySelectorAll('a')[i].onclick=e=>{e.preventDefault();go(i)}
+ tabs[i].onclick=()=>go(i)
  return card
  })
- function paint(p){
- const active=Math.round(p)
- deck.style.setProperty('--shine',Math.max(0,1-6*Math.abs(active-p)))
- if(active!==current){
- current=active;nav[0].disabled=!current;nav[1].disabled=current===last
- cards.forEach((card,i)=>{
- card.classList.toggle('selected',i===active)
- card.querySelector('a').tabIndex=i===active?0:-1
- steps.children[i].setAttribute('aria-current',i===active)
- })
- }
- cards.forEach((card,i)=>{
- const d=i-p>2.5?i-p-5:i-p< -2.5?i-p+5:i-p,q=Math.abs(d)
- card.style.visibility=q>2?'hidden':'visible'
- card.style.opacity=motion?clamp(1-q*.51,0,1):Number(!d)
- card.style.zIndex=String(100-Math.round(q*45))
- card.style.transform='translate3d('+(-d*92)+'%,0,'+(-q*240)+'px) rotateY('+(d*36)+'deg)'
- })
- if(renderModel&&motion&&Math.abs(previous-p)>.004){
- if(Math.round(previous)!==active)renderModel(Math.round(previous))
- renderModel(active,(p-active)*2.1)
- previous=p
- }
- }
  function scroll(){
  const pageH=root.scrollHeight-innerHeight
  $('#progress').style.transform='scaleX('+(scrollY/Math.max(1,pageH))+')'
@@ -74,14 +52,15 @@ export function experience(services,motion){
  const pos=clamp(scrollY/$('#home').offsetHeight,0,1)
  $('.intro').style.transform='perspective(900px) translateZ('+(-pos*660)+'px) rotateX('+(pos*36)+'deg)'
  $('.intro').style.opacity=clamp(1-pos*1.8,0,1)
- const p=clamp((scrollY-section.offsetTop)/(section.offsetHeight-$('.journey').offsetHeight),0,1)*last
- paint(p)
+
  }
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(scroll)}
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule)
- paint(0);scroll()
- nav[0].onclick=()=>go(current-1);nav[1].onclick=()=>go(current+1)
- deck.parentElement.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(current+(e.key==='ArrowLeft'?1:-1))}}
+ go(0);scroll()
+ $('#strip').onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault();go(tabs.indexOf(e.target)+(e.key==='ArrowLeft'?1:-1));tabs[current].focus()
+ }
  let touch
  deck.ontouchstart=e=>touch=e.touches[0]
  deck.ontouchend=e=>{if(!touch)return;const f=e.changedTouches[0],dx=f.clientX-touch.clientX;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(f.clientY-touch.clientY)*1.5)go(current+Math.sign(dx))}

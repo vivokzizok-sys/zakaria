@@ -24,7 +24,7 @@ export function launch(){
  const w=innerWidth,h=innerHeight
  stars.width=w;stars.height=h
  max=document.documentElement.scrollHeight-h
- const start=services.offsetTop,end=start+services.offsetHeight-h
+ const start=services.offsetTop,end=start+services.offsetHeight-h*.85
  const a=about.offsetTop,b=contact.offsetTop
  route?.kill()
  route=gsap.timeline({paused:true,defaults:{ease:'sine.inOut'}})
@@ -35,16 +35,16 @@ export function launch(){
  else route.to(state,{...values,duration:Math.max(.1,y-cursor)},cursor)
  cursor=y
  }
- const corner=mobile?19:17
+ const corner=mobile?19:16
  stop(0,27,83,1.9,.72,-.28,-.1,0,0)
  stop(h*.18,mobile?43:26,mobile?65:76,1.73,.72,-.27,-.05,.35,0)
  stop(h*.26,mobile?48:30,65,1.32,.64,-.39,.04,.78)
  stop(h*.41,mobile?49:34,48,.87,.46,-.53,.13,1.45)
  stop(h*.74,mobile?54:26,36,.5,-.5,.48,.26,2.7)
  for(let i=0;i<5;i++){
- stop(start+(end-start)*i/4,mobile?corner:corner+Math.sin(i*2)*2,mobile?19:51+6*Math.sin(i*1.7),mobile?.23:.49+.06*Math.cos(i*2),[.73,1.44,3.2,5.44,6.96][i],[-.38,-.93,-.24,.54,-.25][i],.13*Math.cos(i*2),3.8+i*1.55)
+ stop(start+(end-start)*i/4,mobile?corner:corner+Math.sin(i*2)*2,mobile?17:51+6*Math.sin(i*1.7),mobile?.23:.49+.06*Math.cos(i*2),[.73,1.44,3.2,5.44,6.96][i],[-.38,-.93,-.24,.54,-.25][i],.13*Math.cos(i*2),3.8+i*1.55)
  }
- stop(end+h*.43,mobile?24:15,30,mobile?.25:.32,7.6,-.73,-.08,11.4)
+ stop(end+h*.38,mobile?24:15,30,mobile?.25:.32,7.6,-.73,-.08,11.4)
  stop(work.offsetTop-60,mobile?19:16,mobile?18:48,mobile?.24:.48,6.94,-.27,.1,12.5)
  stop(a-h*.44,mobile?16:22,25,mobile?.24:.42,6.2,.56,.24,14)
  stop(a-70,mobile?21:23,mobile?22:53,mobile?.32:.7,6.92,-.32,-.07,15.6)
