@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 653 88">
-<defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="white"/><stop offset=".35" stop-color="#ebf5ff"/><stop offset=".74" stop-color="#90a8bf"/><stop offset="1" stop-color="#eff9ff"/></linearGradient><path id="a" fill-rule="evenodd" d="M0 86 43 2h24l43 84H86l-8-16H32l-8 16zm40-33h30L55 22Z"/></defs>
-<g fill="url(#metal)" stroke="#f6ffff" stroke-width=".65">
-<path d="M2 2h91v17L34 68h52L76 86H1V69l59-49H2z"/>
-<use href="#a" x="85"/><path d="M202 2h21v32h16l32-32h28l-42 41 44 43h-30l-33-33h-15v33h-21z"/>
-<use href="#a" x="294"/>
-<path fill-rule="evenodd" d="M411 86V2h64q27 0 27 26v5q0 19-18 23l24 30h-27l-22-28h-27v28zm21-46h41q8 0 8-8v-4q0-8-8-8h-41z"/>
-<path d="M516 2h21v84h-21z"/><use href="#a" x="542"/>
-</g></svg>

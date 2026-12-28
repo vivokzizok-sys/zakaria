@@ -8,44 +8,52 @@
 <meta property="og:description" content="اكتشف أعمال زكريا في تطوير المواقع والمتاجر، مونتاج الفيديو والذكاء الاصطناعي وأتمتة الأعمال.">
 <meta property="og:image" content="__SITE__/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="__SITE__/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
-<script type="module" src="/main.js"></script><link rel="stylesheet" href="/orbit.css"><link rel="stylesheet" href="/immersive.css"><link rel="stylesheet" href="/ux.css"></head>
-<body>
+<link rel="icon" href="/zenith.svg">
+<link rel="preload" href="/earth.webp" as="image">
+<link rel="stylesheet" href="/zenith.css"><link rel="stylesheet" href="/gallery.css">
+<script type="module" src="/studio.js"></script>
+</head><body>
 <a class="skip" href="#contact">انتقل إلى طلب مشروع</a>
-<header><div class="wrap bar">
-<a class="brand" href="/" dir="ltr"><img src="/mark.svg" alt="">ZAKARIA<span>STUDIO</span></a>
-<nav aria-label="التنقل الرئيسي" id="primary"><a href="#home" class="active">الرئيسية</a><a href="#services">خدماتي</a><a href="#work">أعمالي</a><a href="#about">من أنا</a></nav>
-<div class="actions"><a class="btn dark" href="#contact">ابدأ مشروعك <i data-lucide="arrow-up-left"></i></a><button id="theme" aria-label="الثيمات الحية" aria-expanded="false" aria-controls="worlds"><i></i></button><button id="menu" aria-controls="primary" aria-expanded="false" aria-label="القائمة"><i data-lucide="menu"></i></button></div>
-</div><div id="worlds" hidden><strong>الثيمات الحيّة</strong><button data-mode="orbit">المدار الأزرق</button><button data-mode="nova">سديم بنفسجي</button><button data-mode="aurora">الشفق القطبي</button><button data-mode="day">الصباح الجليدي</button></div></header><div id="progress"></div>
+<div id="space" aria-hidden="true"><div class="nebula"></div><div class="landscape"><img src="/earth.webp" alt="" fetchpriority="high"><img data-src="/mars.webp" alt=""><img data-src="/rings.webp" alt=""></div><canvas></canvas></div>
+<div id="explorer" aria-hidden="true"><img alt="" src="/eva.webp" fetchpriority="high"></div>
+<header><div class="rail">
+<a class="signature" dir="ltr" href="#home"><img src="/zenith.svg" alt="">ZAKARIA<span>✦</span></a>
+<nav id="links" aria-label="التصفح الرئيسي"><a href="#home" aria-current="location">الرئيسية</a><a href="#work">أعمالي</a><a href="#services">خدماتي</a><a href="#about">من أنا</a></nav>
+<div class="tools"><a href="#contact" class="cta">ابدأ مشروعك <i data-lucide="arrow-up-left"></i></a><button id="menu" aria-expanded="false" aria-controls="links" aria-label="القائمة"><i data-lucide="menu"></i></button></div>
+</div></header>
 <main>
 <section id="home">
-<img src="/orbit.webp" class="cosmos" alt="" fetchpriority="high">
-<canvas id="dust" aria-hidden="true"></canvas>
-<div class="wrap hero"><div class="intro">
-<div class="greeting"><b></b> زكريا · مطوّر ويب ومونتير</div>
-<h1>من أول مشاهدة<br><span>إلى أول طلب.</span></h1>
-<p>أصنع فيديو يعرّف الناس بمنتجك، وأبني متجرًا يستقبل طلباتهم، وأربط رسائلك بنظام يردّ عليهم تلقائيًا.</p>
-<div class="buttons"><a href="#services" class="btn blue">اختر خدمتك <i data-lucide="arrow-down"></i></a><a href="#work" class="btn outline">شاهد أعمالي <i data-lucide="arrow-up-left"></i></a></div>
-</div></div>
-<div class="controls wrap">
-<button id="sound" aria-pressed="false" aria-label="صوت الفضاء"><span><i></i><i></i><i></i><i></i><i></i></span><b>تشغيل الصوت</b></button>
-<a class="scroll" href="#services" aria-label="انتقل للخدمات"><i data-lucide="mouse"></i></a>
-<button class="reel"><span>▶</span> جولة في خدماتي</button>
-</div>
-</section>
-<dialog id="film" aria-label="عرض خدمات زكريا"><button aria-label="إغلاق">×</button><div class="frame"></div><div class="meter"></div><div class="player"><button aria-label="السابق">→</button><button>إيقاف مؤقت</button><button aria-label="التالي">←</button></div></dialog>
-
-<section id="services" aria-label="خدماتي">
-<div class="journey">
-<div class="decktop"><div><small>٠١ / الخدمات</small><h2>ماذا يحتاج مشروعك؟</h2></div></div>
-<div id="strip" aria-label="اختيار الخدمة"></div>
-<div id="deck" aria-live="polite"></div>
+<div class="title"><h1 dir="ltr">ZAKARIA</h1></div>
+<div id="headline"><p><span>تطوير المواقع والمتاجر</span> <i>✦</i> <span>مونتاج الفيديو</span><i>✦</i><span>الذكاء الاصطناعي والأتمتة</span></p>
+<a class="cta primary" href="#work">استكشف أعمالي <i data-lucide="arrow-down"></i></a></div>
+<div class="console rail">
+<div class="worlds" aria-label="اختر عالمك" role="group"><button aria-label="الأرض" aria-pressed="true"></button><button aria-label="المريخ" aria-pressed="false"></button><button aria-label="الحلقات" aria-pressed="false"></button><span aria-live="polite">الأرض</span></div>
+<a class="down" href="#work" aria-label="مرّر للأسفل"><i data-lucide="chevrons-down"></i></a>
+<button id="audio" aria-pressed="false"><span>تشغيل الصوت</span><b aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></button>
 </div></section>
-<section id="work" class="wrap section reveal"><small>٠٢ / معرض المشاريع</small><h2>نماذج من أعمالي</h2><div id="projects"></div></section>
-<section id="about" class="wrap section reveal"><small>٠٣ / من أنا</small><h2>أنا زكريا.</h2><p>أجمع بين البرمجة والمونتاج لأبني تجربة متكاملة لعملائك، من أول فيديو يشاهدونه إلى إتمام الطلب واستلام رسالة التأكيد. أبدأ بفهم مشروعك، ثم نراجع نموذجًا أوليًا معًا قبل الإطلاق.</p><a class="textlink" href="#contact">حدّثني عن مشروعك ↖</a></section>
-<section id="contact" class="section reveal"><div class="wrap"><small>٠٤ / تواصل معي</small><h2>لنبدأ مشروعك</h2><form id="brief"><label>ما الخدمة التي تحتاجها؟<select name="service"></select></label><label>تفاصيل المشروع<textarea required name="details" maxlength="900" placeholder="مثلًا، أريد متجرًا للملابس مع تأكيد الطلبات عبر واتساب…"></textarea></label><button class="btn blue">نسخ طلب المشروع</button><output aria-live="polite"></output></form></div></section>
-</main>
-<footer class="wrap"><span dir="ltr">© ZAKARIA Studio</span><a href="#home">العودة للأعلى ↑</a></footer>
-</body></html>
-
+<section id="work" class="block">
+<div class="label">٠١ &nbsp; / &nbsp; أعمالي</div>
+<div class="sectionhead"><h2>أعمال مختارة<span>.</span></h2><div class="arrows"><button aria-label="السابق"><i data-lucide="arrow-right"></i></button><button aria-label="التالي"><i data-lucide="arrow-left"></i></button></div></div>
+<div id="showcase" tabindex="0" aria-label="معرض الأعمال">
+<div id="published"></div>
+<button class="sample" data-demo="audio"><div class="poster silver"><b dir="ltr">AURA<span>®</span></b></div><strong>متجر AURA <i data-lucide="arrow-up-left"></i></strong><small>نموذج متجر تفاعلي · سماعات لاسلكية</small></button>
+<button class="sample" data-demo="color"><div class="poster race"><b dir="ltr">VELOCITY</b></div><strong>على خط السرعة <i data-lucide="arrow-up-left"></i></strong><small>تجربة تلوين سينمائي · قارن قبل وبعد</small></button>
+<button class="sample" data-demo="flow"><div class="poster flow"><div><i data-lucide="messages-square"></i><i data-lucide="brain-circuit"></i><i data-lucide="package-check"></i></div></div><strong>مساعد الطلبات <i data-lucide="arrow-up-left"></i></strong><small>محاكاة أتمتة · جرّب استفسارات العملاء</small></button>
+</div>
+<div class="track"><span></span></div></section>
+<section id="services" class="block">
+<div class="label">٠٢ &nbsp; / &nbsp; الخدمات</div><h2>ماذا نبني معًا<span>؟</span></h2>
+<div class="service-grid"><div id="choices"></div><div id="visual" aria-hidden="true"><div class="ring"></div><div class="ring"></div></div></div>
+</section>
+<section id="about" class="block"><div class="bio"><div class="label">٠٣ &nbsp; / &nbsp; خلف الاستوديو</div><h2>أهلًا، أنا زكريا<span>.</span></h2><p>مطوّر مواقع ومونتير. أحب أن أرى كيف ينتقل العميل من فيديو قصير إلى متجر، ثم يصله تأكيد طلبه في اللحظة المناسبة. في استوديو زكريا، أعمل معك على كل خطوة من هذه الرحلة.</p>
+<a class="cta" href="#contact">تحدّث معي <i data-lucide="arrow-up-left"></i></a></div></section>
+<section id="contact" class="block"><div class="label">٠٤ &nbsp; / &nbsp; تواصل معي</div><h2>ما فكرتك القادمة<span>؟</span></h2>
+<form id="brief">
+<label>نوع المشروع<select name="service"></select></label>
+<label>تفاصيل المشروع<textarea name="details" rows="4" maxlength="900" required></textarea></label>
+<button class="cta primary"><span>نسخ طلب المشروع</span><i data-lucide="arrow-up-left"></i></button>
+<output aria-live="polite"></output>
+</form></section>
+</main><footer class="rail"><span dir="ltr">© ZAKARIA STUDIO</span><a href="#home">العودة للأعلى ↑</a></footer>
+<dialog id="preview"><button class="close" aria-label="إغلاق">×</button><div id="trial"></div></dialog></body></html>
 
