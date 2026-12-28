@@ -40,6 +40,7 @@ function scrollPage(){
 addEventListener('scroll',scrollPage,{passive:true});scrollPage()
 orbit(services,motion)
 experience(services,motion)
+if(motion)import('./voyage.js').then(({launch})=>launch()).catch(console.warn)
 let contact=safe(import.meta.env.VITE_CONTACT_URL)
 const form=$('#brief')
 function setup(){form.querySelector('button').textContent=contact?'تابع إلى وسيلة التواصل ↖':'نسخ طلب المشروع';$('output').textContent=contact?'':'يمكنك نسخ الطلب ومشاركته مع زكريا في المحادثة التي وصلك فيها الموقع.'}

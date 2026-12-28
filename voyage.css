@@ -1,0 +1,53 @@
+.universe,.galaxy,.trails,.pilot,.planet{position:absolute;pointer-events:none}
+.universe{position:fixed;inset:0;overflow:hidden;z-index:-1;background:#020713;filter:hue-rotate(var(--hue))}
+.galaxy{inset:-29%;background:url('/deep.webp') center/cover;opacity:.82}
+.trails{inset:0;width:100%;height:100%}
+.pilot{left:0;top:0;width:600px;height:600px;background:radial-gradient(closest-side,#007aff57,transparent);will-change:transform}
+.pilot canvas{width:100%;height:100%;filter:drop-shadow(0 0 15px #2eafff38)}
+.planet{left:0;top:0;width:53vmax;aspect-ratio:1;border-radius:100%;background:radial-gradient(circle at 72% 72%,#01040a 42%,#010916 62%,#043567 68%,#2cc6ff 70%,#cffcff 71%);box-shadow:inset 4px 5px 8px #afffff,inset 20px 18px 55px #007dff,0 0 55px #008cff99;opacity:.76}
+.flying #home{background:transparent}
+.flying #home:after,.flying #home:before,.flying .cosmos,.flying #dust{opacity:var(--departure,1)}
+.flying .cosmos{transform-origin:28% 42%}
+.flying #home:before{background:radial-gradient(ellipse at 32% 46%,#e0fbff,#159cff99 18%,transparent 57%);opacity:var(--flash,0);animation:none;z-index:0}
+.flying #home .controls{opacity:var(--departure,1)}
+.flying #about bdi{white-space:nowrap}
+.flying .journey{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 93%,transparent)}
+.flying .ribbon{background:#030c1ca8;color:white;border-color:#addef629}
+.flying .journey{width:68%;margin-left:auto}
+.flying .journey:before{opacity:.4}
+.flying #deck{--w:min(36vw,clamp(368px,57vh,525px))}
+.flying .panel{background:linear-gradient(155deg,rgba(var(--rgb),.13),transparent),#050e1df2}
+.flying #work{width:62%;margin-left:auto;margin-right:6%;min-height:104svh;display:flex;flex-direction:column;justify-content:center}
+.flying #projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flying #about{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-left:42%;background:none}
+.flying #about h2{font-size:clamp(29px,3vw,54px)}
+.flying #contact{background:transparent;min-height:98svh;display:grid;align-items:center}
+.flying #contact .wrap{display:block;direction:rtl}
+.flying #contact .wrap>*{width:49%;margin-right:auto}
+.flying #contact .wrap>small{display:flex}
+.flying #brief{padding:22px;background:#041227b8;backdrop-filter:blur(14px);border-radius:22px;border:1px solid var(--line)}
+.flying footer{color:#e6f2ff}
+html:not(.night) .flying main{--ink:#fff;--body:#d4e4f4;--tint:#152741;--bg:#081a2a;--blue:#81d9ff;--line:#ffffff35;color:#f6fbff}
+html:not(.night) .universe{filter:saturate(.46) brightness(1.4)}
+@media(max-width:849px){
+.flying .journey{mask-image:none}
+.flying #home:before{background:radial-gradient(ellipse at 50% 41%,#e0fbff,#159cff99 18%,transparent 57%)}
+.flying .journey{width:100%;padding-top:17svh;gap:1.6svh}
+.flying #deck{--w:min(80vw,420px);--h:clamp(348px,51svh,470px)}
+.flying .decktop a{display:none}
+.flying #work,.flying #about{padding:23svh 0 10svh;width:89%;margin:auto}
+.flying #projects{grid-template-columns:1fr}
+.flying #contact .wrap>*{width:100%}
+.flying #about,.flying #contact{padding-top:31svh;justify-content:center}
+.flying #about p,.flying #about h2,.flying #contact h2{background:#02071799;padding:14px;border-radius:18px}
+.flying #work h2,.flying #contact h2{width:75%;margin-left:auto}
+}
+@media(max-height:640px){
+.flying .journey{padding-top:70px}
+.flying #deck{--h:55svh}
+.flying .decktop{display:none}
+}
+@media(max-width:849px) and (max-height:520px){
+.flying .journey{width:72%}
+.flying #deck{--w:64vw;--h:60svh}
+}
