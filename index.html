@@ -8,14 +8,14 @@
 <meta property="og:description" content="اكتشف أعمال زكريا في تطوير المواقع والمتاجر، مونتاج الفيديو والذكاء الاصطناعي وأتمتة الأعمال.">
 <meta property="og:image" content="__SITE__/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="__SITE__/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/z.svg"><link rel="stylesheet" href="/style.css">
-<script type="module" src="/main.js"></script><link rel="stylesheet" href="/orbit.css"></head>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+<script type="module" src="/main.js"></script><link rel="stylesheet" href="/orbit.css"><link rel="stylesheet" href="/immersive.css"></head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="/" dir="ltr"><img src="/z.svg" alt="">ZAKARIA<span>STUDIO</span></a>
+<a class="brand" href="/" dir="ltr"><img src="/mark.svg" alt="">ZAKARIA<span>STUDIO</span></a>
 <nav><a href="#home" class="active">الرئيسية</a><a href="#services">خدماتي</a><a href="#work">أعمالي</a><a href="#about">من أنا</a></nav>
-<div class="actions"><a class="btn dark" href="#contact">تواصل معي <i data-lucide="arrow-up-left"></i></a><button id="theme" aria-label="تغيير المظهر"><i data-lucide="moon"></i></button><button id="menu" aria-expanded="false" aria-label="القائمة"><i data-lucide="menu"></i></button></div>
-</div></header>
+<div class="actions"><a class="btn dark" href="#contact">تواصل معي <i data-lucide="arrow-up-left"></i></a><button id="theme" aria-label="الثيمات الحية" aria-expanded="false" aria-controls="worlds"><i></i></button><button id="menu" aria-expanded="false" aria-label="القائمة"><i data-lucide="menu"></i></button></div>
+</div><div id="worlds" hidden><strong>الثيمات الحيّة</strong><button data-mode="orbit">المدار الأزرق</button><button data-mode="nova">سديم بنفسجي</button><button data-mode="aurora">الشفق القطبي</button><button data-mode="day">الصباح الجليدي</button></div></header><div id="progress"></div>
 <main>
 <section id="home">
 <img src="/orbit.webp" class="cosmos" alt="" fetchpriority="high">
@@ -34,13 +34,16 @@
 </section>
 <dialog id="film" aria-label="عرض خدمات زكريا"><button aria-label="إغلاق">×</button><div class="frame"></div><div class="meter"></div><div class="player"><button aria-label="السابق">→</button><button>إيقاف مؤقت</button><button aria-label="التالي">←</button></div></dialog>
 <div class="ribbon"><div class="wrap" id="strip"></div></div>
-<section id="services" class="wrap section reveal">
-<small>٠١ / خبراتي</small><h2>كيف أقدر أساعدك؟</h2>
-<div class="split"><div id="list"></div><div id="stage"><img src="/z.svg" alt=""></div></div>
-</section>
+<section id="services" aria-label="خدماتي">
+<div class="journey">
+<div class="decktop wrap"><div><small>٠١ / خدماتي</small><h2>ماذا نبني معًا؟</h2></div><a href="#work">تخطَّ إلى الأعمال ↓</a></div>
+<div id="deck" tabindex="0" role="region" aria-label="بطاقات الخدمات، استخدم السهمين للتنقّل"></div>
+<div class="deckbar"><button aria-label="الخدمة السابقة">→</button><div id="steps"></div><button aria-label="الخدمة التالية">←</button></div>
+</div></section>
 <section id="work" class="wrap section reveal"><small>٠٢ / معرض المشاريع</small><h2>أعمالي المختارة</h2><div id="projects"></div></section>
 <section id="about" class="wrap section reveal"><small>٠٣ / من أنا</small><h2>أنا زكريا، مؤسّس <bdi>ZAKARIA Studio</bdi>.</h2><p>أجمع بين البرمجة والمونتاج لأبني تجربة متكاملة لعملائك، من أول فيديو يشاهدونه إلى إتمام الطلب واستلام رسالة التأكيد. أبدأ بفهم مشروعك، ثم نراجع نموذجًا أوليًا معًا قبل الإطلاق.</p></section>
 <section id="contact" class="section reveal"><div class="wrap"><small>٠٤ / تواصل معي</small><h2>لنبدأ مشروعك.</h2><form id="brief"><label>ما الخدمة التي تحتاجها؟<select name="service"></select></label><label>تفاصيل المشروع<textarea required name="details" maxlength="900" placeholder="حدّثني عن فكرتك والنتيجة التي تريدها…"></textarea></label><button class="btn blue">نسخ طلب المشروع</button><output></output></form></div></section>
 </main>
 <footer class="wrap"><span dir="ltr">© ZAKARIA Studio</span><a href="#home">العودة للأعلى ↑</a></footer>
 </body></html>
+

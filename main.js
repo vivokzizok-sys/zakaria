@@ -1,4 +1,5 @@
 import {createIcons,ArrowUpLeft,Menu,Moon,Sun,MessageCircle,ChevronDown,Mouse,Clapperboard,PanelsTopLeft,ShoppingBag,BrainCircuit,Workflow} from 'lucide'
+import {experience} from './experience.js'
 import {orbit} from './orbit.js'
 import {configured,projectCard,safe} from './shared.js'
 const $=s=>document.querySelector(s)
@@ -18,17 +19,11 @@ const services=[
 services.forEach(([icon,title,desc],i)=>{
  const head='<i data-lucide="'+icon+'"></i>'+title
  $('#strip').insertAdjacentHTML('beforeend',(i?'<i>✦</i>':'')+'<a href="#services">'+head+'</a>')
- $('#list').insertAdjacentHTML('beforeend','<details name="service" '+(!i?'open':'')+'><summary>'+head+'</summary><p>'+desc+'</p></details>')
+
  $('select').add(new Option(title,title))
- $('#strip').lastElementChild.onclick=()=>{$('#list').children[i].open=true}
+
 })
-function theme(dark){
- document.documentElement.classList.toggle('night',dark)
- $('#theme').innerHTML=dark?'<i data-lucide="sun"></i>':'<i data-lucide="moon"></i>'
- createIcons({icons:{ArrowUpLeft,Menu,Moon,Sun,MessageCircle,ChevronDown,Mouse,Clapperboard,PanelsTopLeft,ShoppingBag,BrainCircuit,Workflow}})
-}
-theme(localStorage.orbitTheme!=='day')
-$('#theme').onclick=()=>{const night=!document.documentElement.classList.contains('night');localStorage.orbitTheme=night?'night':'day';if(document.startViewTransition && motion)document.startViewTransition(()=>theme(night));else theme(night)}
+createIcons({icons:{ArrowUpLeft,Menu,Moon,Sun,MessageCircle,ChevronDown,Mouse,Clapperboard,PanelsTopLeft,ShoppingBag,BrainCircuit,Workflow}})
 function menu(open){$('nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)}
 $('#menu').onclick=()=>menu(!$('nav').classList.contains('open'))
 $('nav').onclick=()=>menu(false)
@@ -44,10 +39,7 @@ function scrollPage(){
 }
 addEventListener('scroll',scrollPage,{passive:true});scrollPage()
 orbit(services,motion)
-if(motion && (navigator.deviceMemory||8)>=4){
- const lazy=new IntersectionObserver(([e])=>{if(e.isIntersecting){lazy.disconnect();import('./scene.js').then(m=>m.start($('#stage'))).catch(()=>{})}},{rootMargin:'300px'})
- lazy.observe($('#stage'))
-}
+experience(services,motion)
 let contact=safe(import.meta.env.VITE_CONTACT_URL)
 const form=$('#brief')
 function setup(){form.querySelector('button').textContent=contact?'تابع إلى وسيلة التواصل ↖':'نسخ طلب المشروع';$('output').textContent=contact?'':'يمكنك نسخ الطلب ومشاركته مع زكريا في المحادثة التي وصلك فيها الموقع.'}
@@ -63,7 +55,29 @@ form.onsubmit=async e=>{
  }else{try{await navigator.clipboard.writeText(text);$('output').textContent='نُسخ الطلب. أرسله إلى زكريا في محادثتكما.'}catch{$('output').textContent=text}}
 }
 const box=$('#projects')
-function fallback(){box.replaceChildren(projectCard({title:'ZAKARIA Studio',description:'الموقع الذي تتصفّحه الآن · تصميم وتطوير وتجربة ثلاثية الأبعاد',url:location.origin+'/#home',image:'/share.jpg'},true))}
+function fallback(){
+ const demo=document.createElement('button')
+ demo.className='card demo'
+ demo.innerHTML='<div class="diagram" dir="ltr"><div class="gauge">75%</div><div><b>45 h</b><br>وقت موفّر شهريًا</div></div><h3>حاسبة الأتمتة ↖</h3><p>نموذج تفاعلي · غيّر القيم لتقدير الوقت الذي يمكنك توفيره</p>'
+ const modal=document.createElement('dialog')
+ modal.id='estimate'
+ modal.innerHTML='<button aria-label="إغلاق">×</button><h2>كم ساعة توفّر؟</h2><label>عدد المهام يوميًا <b></b><input type="range" min="1" max="120" value="30"></label><label>الدقائق لكل مهمة <b></b><input type="range" min="1" max="30" value="5"></label><label>نسبة الوقت الذي تختصره الأتمتة <b></b><input type="range" min="0" max="100" step="5" value="75"></label><div class="diagram"><div class="gauge"></div><output aria-live="polite"></output></div><small>تقدير مبني على 24 يوم عمل شهريًا وفق القيم التي أدخلتها.</small><a href="#contact" class="btn blue">ناقش الأتمتة معي ↖</a>'
+ document.body.append(modal)
+ const update=()=>{
+ const [count,minutes,percent]=Array.from(modal.querySelectorAll('input'),(input,i)=>{
+ input.previousElementSibling.textContent=input.value+(i===2?'%':'')
+ return Number(input.value)
+ })
+ const dial=modal.querySelector('.gauge')
+ dial.style.setProperty('--amount',percent+'%');dial.textContent=percent+'%'
+ modal.querySelector('output').textContent=+(count*minutes*24*percent/6000).toFixed(1)+' ساعة شهريًا'
+ }
+ modal.oninput=update;update()
+ demo.onclick=()=>modal.showModal()
+ modal.querySelector('button').onclick=()=>modal.close()
+ modal.querySelector('a').onclick=()=>{modal.close();$('select').selectedIndex=4}
+ box.replaceChildren(projectCard({title:'ZAKARIA Studio',description:'الموقع الذي تتصفّحه الآن · تصميم وتطوير وتجربة ثلاثية الأبعاد',url:location.origin+'/#home',image:'/share.jpg'},true),demo)
+}
 fallback()
 if(configured)import('./db.js').then(async db=>{
  const data=await db.read()

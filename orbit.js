@@ -38,6 +38,8 @@ export function orbit(services,motion){
  if(!motion)return
  const canvas=$('#dust'),c=canvas.getContext('2d')
  if(!c)return
+ let tint='153,219,255'
+ window.addEventListener('palette',e=>{tint=e.detail})
  const stars=Array.from({length:265},()=>[Math.random(),Math.random(),Math.random()])
  let x=0,y=0,dx=0,dy=0,id=0,last=0
  function size(){
@@ -56,7 +58,7 @@ export function orbit(services,motion){
     const depth=z*z
     const left=a*w+x*depth*63+Math.sin(t*.00018+a*40)*depth*12
     const top=((b+2-t*.000009*depth)%1+1)%1*h+y*depth*50+scrollY*depth*.68
-    c.fillStyle='rgba(153,219,255,'+(.32+.27*Math.cos(a*200+t*.0014))+')'
+    c.fillStyle='rgba('+tint+','+(.32+.27*Math.cos(a*200+t*.0014))+')'
     c.beginPath();c.arc(left,top,.38+depth*1.16,0,Math.PI*2);c.fill()
    }
  }
