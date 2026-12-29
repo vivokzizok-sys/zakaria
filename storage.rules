@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // /api/media/{id} checks current references at read time. No public
+    // download tokens or anonymous object reads, even for published covers.
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

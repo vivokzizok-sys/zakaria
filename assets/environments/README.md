@@ -1,0 +1,1 @@
+The studio environment is analytical. The shader in components/world/light.ts computes strip lights, floor and reflections per fragment. It needs no HDRI download. The Blender source uses rectangular area lights set up by scripts/blender/core.py.

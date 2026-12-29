@@ -1,0 +1,16 @@
+qa
+docs
+assets
+tests
+scripts
+dist
+*.blend
+*.log
+*.png
+!public/**/*.png
+.env*
+.firebase
+.git
+node_modules
+.next*
+

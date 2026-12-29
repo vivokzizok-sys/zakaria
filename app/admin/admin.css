@@ -1,0 +1,240 @@
+/* Isolate the owner's workspace from the public site's color and motion settings. */
+body:has(.zs-admin dialog[open]) { overflow: hidden; }
+.zs-admin {
+  --canvas: #050b16;
+  --panel: #091426;
+  --deep: #030812;
+  --line: #23354d;
+  --control: #576e89;
+  --text: #f4f8ff;
+  --muted: #a6b9d1;
+  --light: #62dcff;
+  --primary: #0055ef;
+  --danger: #ffafba;
+  --space: clamp(16px, 3.5vw, 52px);
+  background: var(--canvas);
+  min-height: 100svh;
+  color: var(--text);
+  color-scheme: dark;
+  font-size: 16px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  isolation: isolate;
+
+  & :where(h1,h2,h3,p,dl,dd,ol,fieldset) { padding: 0; margin: 0; border: 0; }
+  & :where(div,section,article,fieldset,main,form,label) { min-width: 0; }
+  & :where(a,button,input,select,textarea) { font: inherit; color: inherit; }
+  & :where(a,button) { -webkit-tap-highlight-color: transparent; text-decoration: none; }
+  & :where(button,summary,select,input[type=checkbox],input[type=file]) { cursor: pointer; }
+  & :where(button,input,select,textarea) { border: 1px solid var(--control); border-radius: 7px; }
+  & :where(input,select,textarea) { width: 100%; min-width: 0; min-height: 46px; padding: 8px 13px; background: var(--deep); }
+  & :where(input,textarea)::placeholder { color: #8da1bd; }
+  & :where(input,textarea,select):focus { border-color: var(--light); }
+  & :where(a,button,summary,input,textarea,select):focus-visible { outline: 2px solid var(--light); outline-offset: 3px; }
+  & textarea { resize: vertical; }
+  & input[type=checkbox] { accent-color: var(--primary); width: 21px; height: 21px; min-height: auto; }
+  & label { display: grid; gap: 5px; font-size: .94rem; }
+  & .za-check { display: flex; gap: 12px; align-items: center; min-height: 44px; cursor: pointer; }
+  & button, & .za-text {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 44px; min-width: 44px; padding: 7px 16px; font-size: .92rem; font-weight: 600;
+    background: #0e1b30; transition: color .16s, background .16s, border-color .16s, transform .16s;
+  }
+  & button:hover:enabled { background: #172c48; border-color: #8399b8; }
+  & button:active:enabled { transform: translateY(1px); }
+  & :disabled { cursor: not-allowed; opacity: .55; }
+  & fieldset:disabled { opacity: 1; }
+  & .za-icon, & .za-text { background: transparent; border-color: transparent; color: var(--muted); padding: 7px; }
+  & .za-text { color: var(--light); }
+  & .za-text:hover, & .za-icon:hover:enabled { color: var(--text); background: #102440; border-color: transparent; }
+  & .za-icon[aria-pressed=true] { color: var(--light); }
+  & .za-primary { background: var(--primary); color: white; border-color: #357bff; }
+  & .za-primary:hover:enabled { background: #145fe9; border-color: #8fb8ff; }
+  & .za-danger { background: #391c2b; color: var(--danger); border-color: #995768; }
+  & .za-danger:hover:enabled { background: #572234; border-color: #cc8499; }
+  & svg { width: 19px; height: 19px; stroke-width: 1.7; flex: none; }
+  & h1 { font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.55; font-weight: 700; }
+  & h2 { font-size: clamp(1.13rem, 1.6vw, 1.4rem); line-height: 1.65; }
+  & h3 { font-size: 1.08rem; }
+  & .za-tag, & .za-logo { display: inline-flex; align-items: center; gap: 12px; }
+  & .za-logo { color: #fff; font-size: .9rem; letter-spacing: .065em; font-weight: 800; }
+  & .za-tag { font-size: .83rem; color: var(--light); font-weight: 600; }
+  & .za-tag[dir=ltr] { font: 500 .75rem/1.7 monospace; letter-spacing: .14em; }
+  & .za-note, & dt, & time { color: var(--muted); font-size: .88rem; }
+  & .za-on { color: var(--light); }
+  & .za-error { color: var(--danger); font-size: .93rem; margin-block: 8px; }
+  & .za-between, & .za-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  & .za-between { justify-content: space-between; gap: 12px; }
+  & .za-stack, & .za-pair { display: grid; gap: 18px; }
+  & .za-pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  & .za-loading { display: grid; min-height: 100svh; gap: 20px; place-content: center; justify-items: center; padding: var(--space); }
+  & .za-login { min-height: 100svh; display: grid; grid-template-columns: minmax(460px, .9fr) 1.1fr; }
+  & .za-gate {
+    width: min(100%, 510px); justify-self: center; padding: clamp(28px, 5vh, 64px) var(--space);
+    display: grid; grid-template-rows: auto 1fr auto; gap: 44px; align-items: center; justify-items: start;
+  }
+  & .za-gate form { width: 100%; }
+  & .za-gate h1 { margin: 8px 0 30px; }
+  & .za-gate fieldset { display: grid; gap: 22px; }
+  & .za-gate .za-primary { margin-top: 6px; min-height: 50px; justify-content: space-between; }
+  & .za-gate .za-note { margin-top: 20px; }
+  & .za-pass { position: relative; }
+  & .za-pass input { padding-right: 54px; }
+  & .za-pass button { position: absolute; right: 2px; bottom: 2px; }
+  & .za-core {
+    position: relative; display: grid; place-items: center; overflow: hidden; isolation: isolate;
+    background: radial-gradient(ellipse at 45% 46%, #0c3c77, #071a37 49%, #040d1d 82%);
+    border-right: 1px solid var(--line);
+  }
+  & .za-core::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(#579bea18 1px, transparent 1px) center / 64px 64px,
+      linear-gradient(90deg,#579bea18 1px, transparent 1px) center / 64px 64px;
+    mask-image: linear-gradient(0deg, transparent, #000 25% 75%, transparent);
+  }
+  & .za-core::after {
+    content: ""; width: min(75%,64vh); aspect-ratio: 1; border: 1px solid #4284c179;
+    border-radius: 50%; position: absolute; box-shadow: 0 0 0 12px #266ed211, 0 0 0 48px #266ed209;
+  }
+  & .za-core img { width: min(94%, 80vh); max-height: 76vh; object-fit: contain; position: relative; z-index: 1; }
+  & .za-core span { position: absolute; bottom: 6%; left: 8%; font: 12px monospace; color: #aac7ec; letter-spacing: .14em; }
+  & .za-core span:last-child { left: auto; right: 8%; }
+  & .za-skip { position: fixed; top: -150px; background: var(--primary); padding: 12px; z-index: 5; }
+  & .za-skip:focus { top: 4px; }
+  & .za-dashboard { display: grid; grid-template-columns: 258px minmax(0, 1fr); }
+  & aside {
+    position: sticky; top: 0; height: 100svh; overflow-y: auto; display: flex; flex-direction: column;
+    padding: 36px 22px 24px; border-inline-end: 1px solid var(--line); background: var(--deep);
+  }
+  & aside .za-logo { margin: 0 auto 52px; }
+  & nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  & nav a, & nav .za-text {
+    display: flex; align-items: center; gap: 13px; min-height: 49px; padding: 8px 16px;
+    font-size: .95rem; color: var(--muted); border-radius: 6px; justify-content: start;
+  }
+  & nav a:hover { background: #0b1a30; color: white; }
+  & nav a[aria-current] { background: #0c2343; color: var(--text); box-shadow: inset -3px 0 var(--light); }
+  & nav a[aria-current] svg { color: var(--light); }
+  & nav a span { margin-inline-start: auto; color: var(--light); font-variant-numeric: tabular-nums; }
+  & nav .za-text { margin-top: auto; }
+  & .za-phone { display: none; }
+  & #workspace { width: 100%; max-width: 1390px; margin-inline: auto; padding: var(--space) var(--space) 96px; outline: none; }
+  & #workspace > header { padding-bottom: 28px; }
+  & .za-content { display: grid; gap: 20px; animation: za-enter .24s ease-out; }
+  & .za-content > label { max-width: 260px; }
+  & .za-stats {
+    background: linear-gradient(115deg,#08152a,#0a1b34); border-block: 1px solid #2a4368;
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding-block: 26px;
+  }
+  & .za-stats > div { padding-inline: clamp(16px, 2.5vw, 36px); }
+  & .za-stats > div + div { border-inline-start: 1px solid #294164; }
+  & .za-stats span { color: #bdd2ee; font-size: .96rem; }
+  & .za-stats b {
+    display: block; margin-top: 8px; font-size: clamp(1.9rem, 3.8vw, 3.5rem);
+    font-weight: 500; line-height: 1.25; font-variant-numeric: tabular-nums;
+  }
+  & .za-stats > div:last-child b { color: var(--light); }
+  & .za-overview { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr); gap: var(--space); padding-block: 20px 30px; border-bottom: 1px solid var(--line); }
+  & .za-overview h2 { line-height: 44px; }
+  & .za-overview section:first-child { display: flex; flex-direction: column; }
+  & .za-overview .za-empty { flex: 1; }
+  & .za-bar { margin-block-start: 14px; font-size: .92rem; }
+  & .za-bar progress { display: block; width: 100%; height: 5px; margin-top: 5px; border: none; appearance: none; background: var(--line); }
+  & progress::-webkit-progress-bar { background: var(--line); }
+  & progress::-webkit-progress-value { background: #0097ff; }
+  & progress::-moz-progress-bar { background: #0097ff; }
+  & .za-empty { display: grid; place-items: center; text-align: center; color: var(--muted); padding: 54px 20px; border: 1px dashed #324761; margin-top: 12px; }
+  & .za-request, & .za-list li, & .za-log {
+    width: 100%; display: flex; gap: 16px; align-items: center; text-align: start;
+    border: 0; border-top: 1px solid var(--line); padding: 18px 8px; background: none; border-radius: 0;
+  }
+  & .za-log { flex-wrap: wrap; }
+  & .za-log span { flex: 1; color: var(--muted); font-family: monospace; }
+  & .za-log strong { min-width: 130px; }
+  & .za-list { list-style: none; }
+  & .za-list li.za-over { background: #0c2343; border-color: var(--light); }
+  & .za-name { flex: 1; }
+  & .za-name > * { display: block; unicode-bidi: isolate; }
+  & .za-order { display: flex; align-items: center; }
+  & .za-order span { color: var(--muted); display: grid; place-items: center; cursor: grab; width: 28px; height: 48px; }
+  & .za-thumb { width: 72px; height: 52px; }
+  & .za-thumb > * { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+  & .za-empty-image { display: grid; background: #0f1f35; color: var(--muted); place-items: center; }
+  & .za-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(230px,100%),1fr)); gap: 20px; }
+  & .za-medium, & .za-pick { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; background: var(--panel); border: 1px solid var(--line); padding: 14px; }
+  & .za-grid :is(img,video,.za-empty-image) { width: 100%; aspect-ratio: 16/10; object-fit: contain; background: var(--deep); }
+  & .za-session { display: grid; gap: 16px; padding: 22px; background: var(--panel); margin-bottom: 12px; }
+  & .za-settings { max-width: 900px; }
+  & .za-settings h2:not(:first-child), & form h3 { padding-top: 20px; border-top: 1px solid var(--line); }
+  & .za-toast {
+    position: fixed; bottom: 20px; left: 20px; max-width: calc(100% - 40px); z-index: 5; pointer-events: none;
+    color: var(--text); background: #103354; padding: 12px 20px; display: flex; align-items: center; gap: 12px; border: 1px solid #33618d; border-radius: 8px;
+  }
+  & .za-toast svg { color: var(--light); }
+  & dialog {
+    position: fixed; margin: 0 auto 0 0; inset: 0; width: min(100%,720px); height: 100dvh;
+    max-width: 100%; max-height: 100dvh; border: 0; border-inline-start: 1px solid var(--line); padding: 0;
+    background: var(--panel); color: var(--text); --inset: clamp(16px,3vw,32px);
+  }
+  & dialog[open] { display: flex; flex-direction: column; animation: za-enter .18s ease-out; }
+  & dialog::backdrop { background: rgba(1,6,16,.78); backdrop-filter: blur(4px); }
+  & dialog.za-small { width: min(460px,calc(100% - 24px)); height: fit-content; max-height: 94dvh; margin: auto; border: 1px solid #334865; border-radius: 12px; }
+  & dialog header { flex: none; border-bottom: 1px solid var(--line); padding: 12px var(--inset); }
+  & dialog footer { flex: none; padding: 12px var(--inset) max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  & dialog footer .za-actions { justify-content: end; }
+  & .za-scroll { overflow: auto; overscroll-behavior: contain; padding: var(--inset); flex: 1 1 auto; scroll-padding-block: 20px; }
+  & .za-asset { display: grid; gap: 10px; }
+  & details { border-top: 1px solid var(--line); }
+  & summary { font-weight: 600; padding: 14px 0; }
+  & .za-proof p, & dd { white-space: pre-wrap; }
+  & dl > div { border-bottom: 1px solid var(--line); padding-block: 12px; }
+  & .za-proof :is(img,video) { width: 100%; max-height: 56vh; object-fit: contain; }
+  & .za-preview { display: grid; gap: 10px; background: var(--deep); padding: 18px; }
+  & .za-preview img { width: 24px; height: 24px; object-fit: contain; }
+  & .za-preview button img { width: 65px; height: 46px; }
+}
+@keyframes za-enter { from { opacity: .25; transform: translateY(6px); } }
+
+@media (max-width: 1080px) {
+  .zs-admin {
+    & .za-dashboard { grid-template-columns: 222px minmax(0,1fr); }
+    & aside { padding-inline: 12px; }
+    & .za-list li { flex-wrap: wrap; }
+    & .za-list li > .za-actions { width: 100%; justify-content: end; }
+  }
+}
+@media (max-width: 880px) {
+  .zs-admin {
+    & .za-dashboard { display: block; }
+    & aside { display: none; }
+    & .za-phone { display: flex; justify-content: space-between; align-items: center; padding: 12px var(--space); border-bottom: 1px solid var(--line); background: var(--deep); }
+    & .za-login { grid-template-columns: minmax(380px,1fr) 1fr; }
+    & .za-gate { padding-inline: clamp(22px,5vw,44px); }
+    & nav .za-text { margin-top: 10px; }
+  }
+}
+@media (max-width: 680px) {
+  .zs-admin {
+    & .za-login, & .za-overview, & .za-pair { grid-template-columns: minmax(0,1fr); }
+    & .za-login { background: radial-gradient(ellipse at top left, #0b2244, transparent 60%); }
+    & .za-core { display: none; }
+    & .za-stats { grid-template-columns: repeat(2,1fr); gap: 24px 0; }
+    & .za-stats > div:nth-child(3) { border: none; }
+    & .za-request { gap: 10px; flex-wrap: wrap; }
+    & .za-request > .za-note:nth-child(2):not(:nth-last-child(2)) { order: 5; width: 100%; }
+    & :is(input,textarea,select) { font-size: 1rem; }
+    & .za-list li { gap: 10px; padding-inline: 0; }
+    & .za-order { order: 2; width: 100%; }
+    & .za-list li > .za-actions { justify-content: start; gap: 4px; order: 3; }
+    & .za-list li button, & dialog footer button { padding-inline: 9px; font-size: .87rem; gap: 5px; }
+    & .za-order span { display: none; }
+    & .za-session { padding: 16px; }
+    & .za-content { gap: 16px; }
+    & dialog footer .za-actions { gap: 6px; }
+    & .za-log time { width: 100%; }
+    & .za-overview { gap: 24px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zs-admin *, .zs-admin dialog[open], .zs-admin .za-content { animation: none !important; transition: none !important; }
+}

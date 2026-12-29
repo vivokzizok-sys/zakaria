@@ -1,0 +1,9 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {"collectionGroup":"mediaBlobs","fieldPath":"bytes","indexes":[]},
+    {"collectionGroup":"contactRequests","fieldPath":"details","indexes":[]},
+    {"collectionGroup":"contactRequests","fieldPath":"contact","indexes":[]},
+    {"collectionGroup":"rateLimits","fieldPath":"expiresAt","indexes":[]}
+  ]
+}

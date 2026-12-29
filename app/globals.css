@@ -1,0 +1,24 @@
+@font-face{font-family:Readex;src:url(/assets/ar.woff2) format("woff2");font-weight:160 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Manrope;src:url(/assets/latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Plex;src:url(/assets/mono.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--bg:#030712;--ink:#f4f8ff;--muted:#adbed5;--panel:#0b1527;--blue:#0055ef;--cyber:#0097ff;--cyan:#00d4ff;--line:#bbcfff30;--soft:#f4f8ff0a;--shade:#00081f80;--gutter:max(6vw,(100vw - 1780px)/2);--mono:Plex,monospace;--ease:cubic-bezier(.25,.8,.2,1);color-scheme:dark;scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:Readex,Manrope,Arial,sans-serif;font-size:16px}
+:root[data-theme=arctic]{--bg:#ecf5ff;--ink:#06152e;--muted:#405675;--panel:#fafcff;--blue:#004fdd;--cyber:#005be5;--cyan:#0060bf;--line:#0a27552e;--soft:#fff7;--shade:#3e6eaa26;color-scheme:light}
+:root[data-theme=aurora]{--bg:#020d18;--panel:#04202d;--ink:#e9feff;--muted:#b7dedd;--blue:#0054de;--cyber:#17baff;--cyan:#53ffed;--line:#73e7ea45;--soft:#2aecff0e;--shade:#00bfd22b}
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,h3,h4,p,figure,ul,ol,fieldset,blockquote{margin:0}
+body{min-width:0;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a,button,input,textarea,select{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button{border:0;background:none;cursor:pointer;padding:0}
+button:disabled{cursor:default}
+svg{flex-shrink:0}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+::selection{background:#0055ef;color:#fff}
+:root[data-motion=reduce]{scroll-behavior:auto}
+:root[data-motion=reduce] *, :root[data-motion=reduce] *:before,:root[data-motion=reduce] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
+.lost{display:grid;place-content:center;justify-items:center;text-align:center;min-height:100svh;gap:24px;padding:24px}
+.lost span{font:6rem var(--mono);color:var(--cyan)}
+.lost a,.lost button{padding:12px 24px;border:1px solid var(--line);border-radius:40px}
+

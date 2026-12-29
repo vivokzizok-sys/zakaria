@@ -6,3 +6,14 @@ dist/
 hero.png
 qa/
 *.log
+.next*/
+next-env.d.ts
+*.tsbuildinfo
+*.blend[0-9]*
+*.jar
+.firebase/
+assets/renders/*.png
+playwright-report/
+test-results/
+serviceAccount*.json
+*-firebase-adminsdk-*.json
