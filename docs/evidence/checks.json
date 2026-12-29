@@ -1,0 +1,153 @@
+{
+  "results": [
+    {
+      "pass": true,
+      "note": "initial HTML metadata"
+    },
+    {
+      "pass": true,
+      "note": "CSP nonce and frame policy"
+    },
+    {
+      "pass": true,
+      "note": "WebGL2 model ready"
+    },
+    {
+      "pass": true,
+      "note": "width 320 actual 320,541 (page width, CTA bottom)"
+    },
+    {
+      "pass": true,
+      "note": "width 360 actual 360,660 (page width, CTA bottom)"
+    },
+    {
+      "pass": true,
+      "note": "width 390 actual 390,696 (page width, CTA bottom)"
+    },
+    {
+      "pass": true,
+      "note": "width 412 actual 412,733 (page width, CTA bottom)"
+    },
+    {
+      "pass": true,
+      "note": "width 430 actual 430,749 (page width, CTA bottom)"
+    },
+    {
+      "pass": true,
+      "note": "width 768 actual 768,834 (page width, CTA bottom)"
+    },
+    {
+      "pass": true,
+      "note": "width 1024 actual 1024,595 (page width, CTA bottom)"
+    },
+    {
+      "pass": true,
+      "note": "width 1366 actual 1366,625 (page width, CTA bottom)"
+    },
+    {
+      "pass": true,
+      "note": "width 1440 actual 1440,722 (page width, CTA bottom)"
+    },
+    {
+      "pass": true,
+      "note": "width 1920 actual 1920,877 (page width, CTA bottom)"
+    },
+    {
+      "pass": true,
+      "note": "width 2560 actual 2560,1101 (page width, CTA bottom)"
+    },
+    {
+      "pass": true,
+      "note": "arctic"
+    },
+    {
+      "pass": true,
+      "note": "aurora"
+    },
+    {
+      "pass": true,
+      "note": "midnight"
+    },
+    {
+      "pass": true,
+      "note": "Explore CTA"
+    },
+    {
+      "pass": true,
+      "note": "Product rotation control"
+    },
+    {
+      "pass": true,
+      "note": "Six automation stages"
+    },
+    {
+      "pass": true,
+      "note": "WebGL loss fallback and restoration"
+    },
+    {
+      "pass": true,
+      "note": "No broken section links "
+    },
+    {
+      "pass": true,
+      "note": "en language and direction"
+    },
+    {
+      "pass": true,
+      "note": "fr language and direction"
+    },
+    {
+      "pass": true,
+      "note": "ar language and direction"
+    },
+    {
+      "pass": true,
+      "note": "Mobile menu opens and closes"
+    },
+    {
+      "pass": true,
+      "note": "Motion preference persists"
+    },
+    {
+      "pass": true,
+      "note": "No WebGL"
+    },
+    {
+      "pass": true,
+      "note": "Live animation and pointer frames differ"
+    },
+    {
+      "pass": true,
+      "note": "/admin 307"
+    },
+    {
+      "pass": true,
+      "note": "/work/no-such-studio-demo 404"
+    },
+    {
+      "pass": true,
+      "note": "/admin/login 200"
+    },
+    {
+      "pass": true,
+      "note": "/robots.txt 200"
+    },
+    {
+      "pass": true,
+      "note": "/sitemap.xml 200"
+    },
+    {
+      "pass": true,
+      "note": "/social.jpg 200"
+    },
+    {
+      "pass": true,
+      "note": "/manifest.webmanifest 200"
+    },
+    {
+      "pass": true,
+      "note": "No console errors"
+    }
+  ],
+  "errors": []
+}

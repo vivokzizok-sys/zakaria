@@ -1,0 +1,45 @@
+{
+  "desktop": {
+    "version": "13.9.1",
+    "time": "2026-12-29T20:19:14.256Z",
+    "formFactor": "desktop",
+    "throttling": "simulate",
+    "warnings": [],
+    "categories": {
+      "performance": 66,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "audits": {
+      "first-contentful-paint": "0.4 s",
+      "largest-contentful-paint": "0.7 s",
+      "total-blocking-time": "1,470 ms",
+      "cumulative-layout-shift": "0",
+      "speed-index": "2.1 s"
+    }
+  },
+  "mobile": {
+    "version": "13.9.1",
+    "time": "2026-12-29T20:20:04.321Z",
+    "formFactor": "mobile",
+    "throttling": "simulate",
+    "warnings": [
+      "Clearing the origin data timed out. Try auditing this page again and file a bug if the issue persists.",
+      "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about [calibrating an appropriate CPU slowdown multiplier](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md#cpu-throttling)."
+    ],
+    "categories": {
+      "performance": 61,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "audits": {
+      "first-contentful-paint": "1.4 s",
+      "largest-contentful-paint": "3.0 s",
+      "total-blocking-time": "3,730 ms",
+      "cumulative-layout-shift": "0",
+      "speed-index": "5.1 s"
+    }
+  }
+}
