@@ -9,6 +9,8 @@
 | Readex Pro، Manrope، IBM Plex Mono | خطوط محلية من Fontsource بترخيص SIL OFL 1.1. نصوص الرخص مرفقة في `public/assets`. باقي خطوط دراسة الاختيار لا تُحمّل في الموقع. |
 | Three.js وReact وNext.js وMotion | مكتبات مفتوحة المصدر بترخيص MIT. تعتمد أيقونات Lucide على ISC وMIT. |
 | GSAP | استخدام المكتبة لبناء الموقع وفق [رخصة GSAP](https://gsap.com/community/standard-license/). لا يوزّع الموقع أداة إنشاء حركات للآخرين. |
+| [WhatsApp عبر Font Awesome Free 6.7.2](https://github.com/FortAwesome/Font-Awesome/blob/6.x/svgs/brands/whatsapp.svg) | © 2024 Fonticons, Inc. بترخيص [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). أضيف لون تعبئة أبيض، وتظل العلامة ملكًا لصاحبها. |
+| [Natural Earth](https://www.naturalearthdata.com/) | بيانات اليابسة العامة بمقياس 1:110m. ينشئ `node scripts/land.mjs ne_110m_land.geojson` ملف النقاط الصغير المستخدم لرسم الكرة الأرضية. |
 
 لم أقتبس أصولًا بصرية من مواقع البحث أو أشترِ موارد. يظل اختيار صور مشاريعك وروابطها ونشرها مسؤولية مالك المحتوى. لا تثبت معاينة صورة خارجية إذن إعادة نشرها.
 

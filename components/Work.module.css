@@ -1,5 +1,5 @@
 .work {
-  margin-inline: var(--gutter);
+  padding-inline: var(--gutter);
   padding-block: clamp(5rem, 10vw, 12rem);
   overflow-wrap: anywhere;
 }

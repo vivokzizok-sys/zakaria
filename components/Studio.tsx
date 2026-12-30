@@ -6,7 +6,9 @@ import type {Settings,Project,Service,Theme} from '@/lib/schema'
 import type {Lang} from '@/lib/site'
 import {say,chapters,processCopy} from './copy'
 import Stage from './Stage'
+import Atlas from './Globe'
 import './studio.css'
+import './live.css'
 
 interface Props{lang:Lang;settings:Settings;services:Service[];projects:Project[];work:ReactNode;brief:ReactNode}
 const pad=(i:number)=>String(i).padStart(2,'0')
@@ -38,19 +40,35 @@ export default function Studio({lang,settings,services,projects,work,brief}:Prop
      }
    }catch{}
    mq.addEventListener('change',sync)
+   const chapters=Array.from(document.querySelectorAll<HTMLElement>('#main section:not(.hero)'))
    let raf=0
    const update=()=>{
-     const mark=menu.findLast(id=>(document.getElementById(id)?.getBoundingClientRect().top??Infinity)<=innerHeight*.45)
-     setActive(mark||'home')
+     const height=innerHeight, end=Math.max(1,html.scrollHeight-height)
+     const bounds=chapters.map(node=>node.getBoundingClientRect())
+     let mark='home'
+     bounds.forEach(({top,bottom,height:h},i)=>{
+       const node=chapters[i]
+       if(top<=height*.45&&menu.includes(node.id))mark=node.id
+       const visible=bottom>0&&top<height
+       node.classList.toggle('in-view',visible)
+       if(!visible)return
+       const progress=(height-top)/(height+h)
+       node.style.setProperty('--travel',progress.toFixed(4))
+       const read=(height*.52-top)/h
+       node.style.setProperty('--cursor',String(Math.max(.04,Math.min(.96,read))))
+     })
+     setActive(scrollY>=end-2?'contact':mark)
      head.current?.classList.toggle('moved',scrollY>24)
-     html.style.setProperty('--read',String(scrollY/Math.max(1,html.scrollHeight-innerHeight)))
+     html.style.setProperty('--read',String(scrollY/end))
    }
    const move=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(update)}
    const esc=(e:KeyboardEvent)=>{if(e.key==='Escape'){setPanel('');setIntro(false)}}
    const close=(e:PointerEvent)=>{if(!head.current?.contains(e.target as Node))setPanel('')}
-   update();window.addEventListener('scroll',move,{passive:true})
+   const observer=new ResizeObserver(move)
+   observer.observe(document.body)
+   update();window.addEventListener('scroll',move,{passive:true});window.addEventListener('resize',move)
    document.addEventListener('keydown',esc);document.addEventListener('pointerdown',close)
-   return ()=>{window.clearTimeout(handle);cancelAnimationFrame(raf);mq.removeEventListener('change',sync);window.removeEventListener('scroll',move);document.removeEventListener('keydown',esc);document.removeEventListener('pointerdown',close)}
+   return ()=>{observer.disconnect();window.removeEventListener('resize',move);window.clearTimeout(handle);cancelAnimationFrame(raf);mq.removeEventListener('change',sync);window.removeEventListener('scroll',move);document.removeEventListener('keydown',esc);document.removeEventListener('pointerdown',close)}
  },[])
  useEffect(()=>{
    if(run<0||run>=5)return
@@ -91,7 +109,7 @@ export default function Studio({lang,settings,services,projects,work,brief}:Prop
       {panel==='theme'&&<div className="popover">{themes.map((v,i)=><button key={v} dir="ltr" aria-pressed={theme===v} onClick={()=>switchTheme(v)}>{[<Moon key="m"/>,<Sun key="a"/>,<Orbit key="u"/>][i]}{v[0].toUpperCase()+v.slice(1)}{theme===v&&<Check/>}</button>)}<button aria-pressed={manualReduction} onClick={toggleMotion}>{manualReduction?<Play/>:<Pause/>}{motionLabel}</button></div>}
      </div>
      <div className="select-box">
-      <button className="language" dir="ltr" aria-label={t('اللغة','Language','Langue')} aria-expanded={panel==='lang'} onClick={()=>toggle('lang')}><Globe/>{lang.toUpperCase()}<ChevronDown/></button>
+      <button className="language" dir="ltr" aria-label={t('اللغة','Language','Langue')+' '+lang.toUpperCase()} aria-expanded={panel==='lang'} onClick={()=>toggle('lang')}><Globe/>{lang.toUpperCase()}<ChevronDown/></button>
       {panel==='lang'&&<div className="popover">{['ar','en','fr'].map((l,i)=><button key={l} lang={l} onClick={()=>{if(lang!==l){save('lang',l);location.reload()}else setPanel('')}}>{['العربية','English','Français'][i]}{lang===l&&<Check/>}</button>)}</div>}
      </div>
      <a className="reach" href="#contact">{t('لنتحدث','Let’s talk','Discutons')} <Arrow/></a>
@@ -150,9 +168,10 @@ export default function Studio({lang,settings,services,projects,work,brief}:Prop
    </div>
    {work}
    <section id="about" className="about-section">
-    <div><span className="eyebrow" dir="ltr">ZAKARIA / ALGERIA</span>
+    <div className="bio"><span className="eyebrow" dir="ltr">ZAKARIA / ALGERIA</span>
      <h2>{t('من يقف خلف التجربة؟','Who’s behind the work?','Qui signe ces projets ?')}</h2>
      <p>{t('أنا زكرياء، مطوّر ومصمّم تجارب رقمية من الجزائر. أعمل معك من رسم أول شاشة إلى نشر الموقع، وأجمع بين البرمجة والمونتاج والأتمتة حسب ما يحتاجه مشروعك.','I’m Zakaria, a developer and digital designer in Algeria. I work with you from the first sketch to launch, bringing code, film and automation together where they help.','Je suis Zakaria, développeur et designer en Algérie. Du premier croquis à la mise en ligne, je réunis développement, montage et automatisation selon vos besoins.')}</p></div>
+    <Atlas {...{theme,reduce}}/>
     <div className="process">{processCopy.map(([a,b],i)=><details key={i} name="process" open={i===0}><summary><small>{pad(i+1)}</small>{t(...a)}<ChevronDown/></summary><p>{t(...b)}</p></details>)}</div>
    </section>
    {brief}

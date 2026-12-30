@@ -5,6 +5,7 @@ import { ArrowUpRight, ChevronsLeftRight } from 'lucide-react'
 import type { Category, Project } from '@/lib/schema'
 import { type Lang, number, words } from './work/copy'
 import Gallery from './work/Gallery'
+import Wave from './Wave'
 import s from './Work.module.css'
 
 function StudioLab({lang}: {lang: Lang}) {
@@ -93,7 +94,7 @@ function Published({projects,lang}: {projects: Project[]; lang: Lang}) {
 export default function Work({lang,projects}: {lang: Lang; projects: Project[]}) {
   const visible = projects.filter(p => p.published)
   return <section className={s.work} id="work" aria-labelledby="work-heading">
-    <h2 id="work-heading">{words[lang].title}</h2>
+    <div className="work-title"><h2 id="work-heading">{words[lang].title}</h2><Wave id="reel"/></div>
     {visible.length ? <Published lang={lang} projects={visible}/> : <StudioLab lang={lang}/>}
   </section>
 }

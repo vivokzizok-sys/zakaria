@@ -10,6 +10,17 @@
 .lead h2 { font-size: clamp(2.5rem,5.6vw,8rem); font-weight: 600; line-height: 1.08; text-wrap: balance; }
 .lead h2:not(:lang(ar)) { letter-spacing: -.06em; }
 .lead h2:lang(ar) { line-height: 1.45; }
+.whatsapp {
+  display: inline-flex; align-items: center; gap: .8rem; padding: .55rem 1.3rem;
+  background: color-mix(in srgb, #25d366 10%,var(--bg));
+  border: 1px solid color-mix(in srgb,#25d366 60%,var(--line)); border-radius: 3rem;
+  font-size: clamp(.92rem,1.18vw,1.28rem); font-weight: 550; margin-top: 1.5rem;
+  transition: box-shadow .3s, background .3s;
+}
+.whatsapp:hover { box-shadow: 0 5px 35px #25d36630; background: color-mix(in srgb,#25d366 19%,var(--bg)); }
+.whatsapp img, .share img { background:#11883e; border-radius:50%; width:35px; height:35px; padding:4px; }
+.whatsapp:lang(ar) svg { scale: -1 1; }
+.share img { width:28px; height:28px; }
 .track { display: flex; align-items: center; gap: .4rem; max-width: 23rem; margin-top: 2rem; }
 .track span { color: var(--muted); font: 13px var(--mono); margin-inline-end: .8rem; }
 .track i { flex: 1; height: 2px; background: var(--line); }
@@ -48,7 +59,7 @@
   display: inline-flex; gap: .65rem; align-items: center; justify-content: center;
   min-height: 48px; color: var(--ink); font-weight: 600;
 }
-.actions .primary { background: var(--ink); color: var(--bg); min-height: 54px; margin-inline-start: auto; padding: .75rem 1.6rem; gap: 1.25rem; }
+.actions .primary { background: var(--blue); color: white; border-radius: 3rem; min-height: 54px; margin-inline-start: auto; padding: .75rem 1.6rem; gap: 1.25rem; }
 .actions button:disabled { opacity: .55; cursor: not-allowed; }
 .share { gap: .6rem 1.4rem; }
 .share a,.share button { border-bottom: 1px solid var(--line); }

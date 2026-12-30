@@ -19,6 +19,7 @@ const fixture = `
 import {createRoot} from 'react-dom/client'
 import Work from './components/Work'
 import Brief from './components/Brief'
+import './components/live.css'
 import Page, {generateMetadata} from './app/work/[slug]/page'
 import {getPublicData} from '@/lib/server/data'
 const {projects,settings} = getPublicData()
@@ -90,7 +91,7 @@ try {
     }
     if (req.pathname === '/') {
       const lang = req.searchParams.get('lang') || 'ar'
-      return route.fulfill({contentType:'text/html',body:`<!doctype html><html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}" data-theme="midnight" data-motion="reduce"><meta charset="utf-8"/><style>${globals}\n${css}</style><main></main><script src="/test.js"></script></html>`})
+      return route.fulfill({contentType:'text/html',body:`<!doctype html><html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}" data-theme="midnight" data-motion="reduce"><meta charset="utf-8"/><style>${globals}\n${css}</style><main id="main"></main><script src="/test.js"></script></html>`})
     }
     if (req.pathname === '/test.js') return route.fulfill({contentType:'application/javascript',body:js})
     if (/^\/(?:assets\/)?[\w.-]+\.(webp|svg|woff2)$/.test(req.pathname))
@@ -103,6 +104,9 @@ try {
   const button = name => page.getByRole('button',{name,exact:true})
   const shot = (locator,slug) => locator.screenshot({path:evidence+'/work-'+slug+'.png',animations:'disabled'})
   await page.goto(here+'/?lab')
+  const direct = brief.getByRole('link',{name:'راسلني على واتساب'})
+  assert.equal(await direct.getAttribute('href'),'https://wa.me/15550100000')
+  await direct.locator('img').evaluate(img=>img.decode())
   await work.getByRole('slider').focus()
   await page.keyboard.press('End')
   assert.equal(await work.getByRole('slider').inputValue(),'100')

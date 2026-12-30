@@ -1,7 +1,8 @@
 'use client'
 
 import { type FormEvent, useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowLeft, Check, Copy } from 'lucide-react'
+import { ArrowRight, ArrowLeft, Check, Copy, ArrowUpRight } from 'lucide-react'
+import Wave from './Wave'
 import type { Settings } from '@/lib/schema'
 import { type Lang, number } from './work/copy'
 import { type Choice, brief, choices } from './work/brief-copy'
@@ -33,6 +34,10 @@ export default function Brief({lang,settings,configured}: {lang:Lang; settings:S
   const body = review ? encodeURIComponent(summary.replace(/[\uD800-\uDFFF]/gu, '\uFFFD')) : ''
   const canContinue = !(step === 0 && !type || step === 3 && time === undefined)
   const whatsapp = settings.whatsapp.replace(/^\+/,'')
+  const waLabel = whatsapp
+    ? {ar:'راسلني على واتساب',en:'Chat on WhatsApp',fr:'Écrire sur WhatsApp'}[lang]
+    : {ar:'مشاركة عبر واتساب',en:'Share via WhatsApp',fr:'Partager sur WhatsApp'}[lang]
+  const waIcon = <img src="/assets/whatsapp.svg" width="26" height="26" alt=""/>
   const updating = useRef(false)
   function jump(page:number) {
     updating.current = true
@@ -111,8 +116,12 @@ export default function Brief({lang,settings,configured}: {lang:Lang; settings:S
     </label>
   }
   return <section className={s.brief} id="contact" aria-labelledby="brief-title" ref={section}>
+    <Wave id="signal"/>
     <div className={s.lead}>
       <h2 id="brief-title">{t.title}</h2>
+      <a className={s.whatsapp} href={whatsapp ? 'https://wa.me/'+whatsapp : 'https://wa.me/?text='+encodeURIComponent(settings.name)}
+        onClick={e=>{if(!whatsapp)e.currentTarget.href='https://wa.me/?text='+encodeURIComponent(settings.name+' '+location.origin+'/#contact')}}
+        target="_blank" rel="noopener noreferrer">{waIcon}{waLabel}<ArrowUpRight size={18}/></a>
       <div className={s.track} aria-hidden>
         <span dir="ltr">{number(Math.min(step+1,5))} / 05</span>
         {t.steps.map((label,i) => <i key={label} data-active={i<=step}/>)}
@@ -146,7 +155,7 @@ export default function Brief({lang,settings,configured}: {lang:Lang; settings:S
           <dl>{values.map((value,i) => value.trim() && <div key={i}><dt>{t.labels[i]}</dt><dd><bdi>{value}</bdi></dd></div>)}</dl>
           {!configured && <p>{t.offline}</p>}
           <div className={s.share}>
-            {whatsapp && <a href={'https://wa.me/' + whatsapp + '?text=' + body} target="_blank" rel="noopener noreferrer">{t.wa}</a>}
+            <a href={'https://wa.me/' + whatsapp + '?text=' + body} target="_blank" rel="noopener noreferrer">{waIcon}{whatsapp?t.wa:waLabel}</a>
             {settings.email && <a href={'mailto:' + settings.email + '?subject=' + encodeURIComponent(t.summary) + '&body=' + body}>{t.mail}</a>}
             <button type="button" onClick={copy}><Copy size={16}/>{t.copy}</button>
           </div>
